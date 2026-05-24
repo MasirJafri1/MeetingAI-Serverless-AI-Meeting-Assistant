@@ -1,0 +1,14 @@
+# Dependency directories
+node_modules/
+
+# Local environment variables (sensitive data)
+.env
+.env.local
+
+# Lambda deployment packages
+function.zip
+
+# Log files
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

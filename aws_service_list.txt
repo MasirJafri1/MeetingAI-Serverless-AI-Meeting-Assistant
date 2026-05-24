@@ -1,0 +1,34 @@
+Made the IAM User meeting-ai-user
+configured the cli
+2FA done
+Making buckets: 
+    meeting-ai-uploads
+        trigger-transcribe-lambda added in event notification (PUT) and choose meeting-ai-transcription-lambda
+        timeout to 3min
+    meeting-ai-transcripts
+        timeout to 3min
+        trigger-summary-lambda added in event notification (PUT) and choose meeting-ai-summary-lambda
+    meeting-ai-summaries
+        timeout to 3min
+        
+Created the lambda:
+    meeting-ai-upload-lambda
+        Attach the policy of the AmazonS3FullAccess with this lambda
+        added the runtime settings handler to src/handler.handler
+    meeting-ai-transcription-lambda
+        Attach the policies of AmazonS3FullAccess
+        added the runtime settings handler to src/handler.handler
+    meeting-ai-summary-lambda
+        Attach the policies of AmazonS3FullAccess
+        added the runtime settings handler to src/handler.handler
+    meeting-ai-results-lambda
+        Attach the policies of AmazonS3FullAccess
+        added the runtime settings handler to src/handler.handler
+
+Created the api gateway:
+    meeting-ai-api
+        POST endpoint for /upload
+        deploy on the default stage
+
+        GET endpoint for /results/{id}
+        deploy on the default stage
